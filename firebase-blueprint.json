@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Apna AI user profile, companion personality settings, voice options, theme, and memory consent.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "companionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["English", "Urdu", "Pashto", "Arabic", "Hindi", "Other"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["loving", "playful", "thoughtful", "poetic"]
+        },
+        "voiceStyle": {
+          "type": "string",
+          "enum": ["warm", "gentle", "cheerful"]
+        },
+        "voiceGender": {
+          "type": "string",
+          "enum": ["female", "male"]
+        },
+        "memoryConsent": {
+          "type": "boolean"
+        },
+        "warmth": { "type": "number" },
+        "humor": { "type": "number" },
+        "romance": { "type": "number" },
+        "intelligence": { "type": "number" },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["free", "monthly", "yearly"]
+        },
+        "subscriptionStatus": {
+          "type": "string",
+          "enum": ["active", "canceled"]
+        },
+        "micEnabled": { "type": "boolean" },
+        "cameraEnabled": { "type": "boolean" },
+        "notificationsAuthorized": { "type": "boolean" },
+        "assistantActionsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "companionName",
+        "preferredLanguage",
+        "theme",
+        "tone",
+        "voiceStyle",
+        "warmth",
+        "humor",
+        "romance",
+        "intelligence",
+        "subscriptionTier",
+        "subscriptionStatus",
+        "micEnabled",
+        "cameraEnabled",
+        "notificationsAuthorized",
+        "assistantActionsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact information owned exclusively by the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phoneNumber", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Saved personal memory about the user with explicit consent.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["preference", "date", "fact", "emotion", "goal"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "importance": { "type": "string", "enum": ["high", "medium", "low"] },
+        "source": { "type": "string", "enum": ["manual", "ai_extracted"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "content", "importance", "source", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Conversation thread supporting Main AI Chat and AI Girlfriend modes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["assistant", "girlfriend"] },
+        "language": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "language", "createdAt", "updatedAt"]
+    },
+    "ThreadMessage": {
+      "title": "ThreadMessage",
+      "description": "Individual message inside a chat thread supporting editing, sharing, and deletion.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "emotion": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "channel": { "type": "string", "enum": ["chat", "voice", "video"] },
+        "sources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "threadId", "role", "text", "language", "emotion", "channel", "sources", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Legacy flat conversation messages collection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "emotion": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "channel": { "type": "string", "enum": ["chat", "voice", "video"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "language", "emotion", "channel", "createdAt"]
+    },
+    "AssistantItem": {
+      "title": "AssistantItem",
+      "description": "User reminder or personal note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["reminder", "note"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "dueAt": { "type": "string", "maxLength": 64 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "title", "details", "dueAt", "completed", "createdAt", "updatedAt"]
+    },
+    "AppProject": {
+      "title": "AppProject",
+      "description": "AI App Builder project created, edited, previewed, and exported by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "target": { "type": "string", "enum": ["android", "ios", "web", "game", "business"] },
+        "template": { "type": "string", "enum": ["blank", "chat", "social", "shopping", "business"] },
+        "language": { "type": "string", "enum": ["English", "Urdu", "Pashto", "Arabic", "Hindi", "Other"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "description": { "type": "string", "maxLength": 600 },
+        "htmlCode": { "type": "string", "minLength": 1, "maxLength": 120000 },
+        "nativeCode": { "type": "string", "maxLength": 120000 },
+        "packageName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "target",
+        "template",
+        "language",
+        "prompt",
+        "description",
+        "htmlCode",
+        "nativeCode",
+        "packageName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User settings, personality preferences, voice options, and consent state."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII contact information strictly owned by userId."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Saved personal memories belonging to the user."
+    },
+    "/users/{userId}/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Conversation threads for Main AI Chat and AI Girlfriend mode."
+    },
+    "/users/{userId}/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ThreadMessage" },
+      "description": "Messages inside a specific conversation thread."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct voice/video messages."
+    },
+    "/users/{userId}/assistantItems/{itemId}": {
+      "schema": { "$ref": "#/entities/AssistantItem" },
+      "description": "Reminders and notes managed by the user."
+    },
+    "/users/{userId}/appProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/AppProject" },
+      "description": "Saved AI App Builder projects belonging to the user."
+    }
+  }
+}
